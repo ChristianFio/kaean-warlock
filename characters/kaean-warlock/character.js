@@ -1,4 +1,4 @@
-// Kaean: tiefling warlock of the Fiend, level 3 (D&D 2024).
+// Kaean: tiefling warlock of the Fiend, level 4 (D&D 2024).
 // Everything specific to this character lives here; the engine does the rest.
 (() => {
 const T = window.SheetTexts || {};
@@ -35,14 +35,14 @@ Sheet.start({
   storageKey:'kaean-warlock-v1',
   firebase:'https://kaean-scheda-default-rtdb.europe-west1.firebasedatabase.app/kaean-warlock.json',
   serviceWorker:'sw.js',
-  version:6,
+  version:7,
   title:'Kaean Warlock',
   avatar:'characters/kaean-warlock/avatar.jpg',
   portrait:'characters/kaean-warlock/portrait.jpg',
   name:'Kaean',
-  subtitle:'Tiefling infernale di Aurena, warlock dell\'Immondo, 3° livello',
-  level:3, hitDie:8, hp:24, speed:'9 m',
-  abilities:{for:10, des:14, cos:14, int:14, sag:11, car:18},
+  subtitle:'Tiefling infernale di Aurena, warlock dell\'Immondo, 4° livello',
+  level:4, hitDie:8, hp:31, speed:'9 m',
+  abilities:{for:10, des:14, cos:14, int:14, sag:11, car:20},
   saves:['sag', 'car'],
   skills:{'Arcano':1, 'Inganno':1, 'Percezione':1, 'Persuasione':1},
   spellcasting:{ability:'car', pact:{slots:2, level:2}, title:'Magia del patto'},
@@ -59,7 +59,7 @@ Sheet.start({
       notesPlaceholder:'PNG, indizi, luoghi, firme, debiti...',
       senses:'Scurovisione 18 m',
       proficiencies:[['Età', '30 anni'], ['Armature', 'Leggere (indossa cuoio borchiato)'], ['Armi', 'Semplici'], ['Strumenti', 'Strumenti da falsario'], ['Lingue', 'Comune, Infernale, Elfico'], ['Resistenze', 'Fuoco'], ['Taglia', 'Media, 9 m di velocità']],
-      scoresNote:'Tirati con 4d6: 17, 14, 13, 13, 11, 10. Il background dà +1 a Carisma, Intelligenza e Costituzione.',
+      scoresNote:'Tirati con 4d6: 17, 14, 13, 13, 11, 10. Il background dà +1 a Carisma, Intelligenza e Costituzione; il 4° livello +2 al Carisma.',
       skillSource:{'Arcano':'Warlock', 'Inganno':'Warlock', 'Percezione':'background', 'Persuasione':'background'},
       skillInfo:{
         'Persuasione':'Convincere con onestà e buone maniere. Il suo talento naturale.',
@@ -123,7 +123,7 @@ Sheet.start({
       spellSources:{w:'Warlock', f:'Patrono', t:'Libro delle Ombre', r:'Retaggio infernale', m:'Supplica'},
       spellGroups:[
         {title:'Trucchetti', note:'a volontà', f:s => s.l === 0},
-        {title:'Con slot', note:'4 preparati, 4 del patrono', f:s => s.l > 0 && !s.free},
+        {title:'Con slot', note:'5 preparati, 4 del patrono', f:s => s.l > 0 && !s.free},
         {title:'Senza slot', note:'Vigore Immondo e rituali', f:s => s.free}
       ],
       spells:[
@@ -139,6 +139,10 @@ Sheet.start({
           s:'Illusione', ct:'Azione', rg:'9 m', cp:'S, M (un po\' di vello)', du:'1 minuto',
           full:['Crei un suono oppure l\'immagine di un oggetto (non più grande di un cubo di 1,5 m).', 'L\'immagine non emette luce, suono o odore; toccandola si capisce che è falsa.', `Una creatura che studia l'illusione con un'azione fa una prova di Intelligenza (Indagare) contro CD ${DC}: se riesce, capisce che è un'illusione.`],
           tip:'Una cassa per nascondersi, passi in un corridoio, una voce che chiama le guardie altrove. Ottima per i sabotaggi alla Kaean.'},
+        {id:'presti', n:'Prestidigitazione', l:0, src:'w', t:'Azione • 3 m • 1 ora',
+          s:'Trasmutazione', ct:'Azione', rg:'3 m', cp:'V, S', du:'Fino a 1 ora',
+          full:['Un piccolo trucco magico a scelta: una scintilla o un odore innocuo, accendere o spegnere una candela, pulire o sporcare un oggetto piccolo, scaldare, raffreddare o insaporire cibo, un simbolo o un colore su un oggetto per 1 ora, un ninnolo illusorio che dura fino al tuo prossimo turno.', 'Fino a tre effetti non istantanei attivi alla volta.'],
+          tip:'Il tocco alla Crowley: polsini sempre puliti, il caffè sempre caldo, una candela che si spegne al momento giusto.'},
         {id:'tau', n:'Taumaturgia', l:0, src:'r', t:'Azione • 9 m • 1 minuto',
           s:'Trasmutazione', ct:'Azione', rg:'9 m', cp:'V', du:'Fino a 1 minuto',
           full:['Un piccolo prodigio: voce tre volte più forte, fiamme che tremolano, piccoli tremori, un suono improvviso, porte che sbattono, occhi che cambiano aspetto.', 'Fino a tre effetti attivi alla volta.'],
@@ -181,6 +185,10 @@ Sheet.start({
           s:'Evocazione', ct:'Azione bonus', rg:'Personale', cp:'V', du:'Istantanea',
           full:['Avvolto per un istante da una nebbia argentea, ti teletrasporti fino a 9 m in uno spazio libero che vedi.'],
           tip:'La tua via di fuga: esci da una mischia o da una presa senza subire attacchi di opportunità, e nello stesso turno usi la Deflagrazione senza svantaggio. Non richiede concentrazione, quindi Maleficio resta attivo.'},
+        {id:'mirror', n:'Immagine Speculare', l:2, src:'w', t:'Azione • personale • 1 minuto', quick:'Azione: 3 copie illusorie che deviano i colpi',
+          s:'Illusione', ct:'Azione', rg:'Personale', cp:'V, S', du:'1 minuto',
+          full:['Tre duplicati illusori di te appaiono nel tuo spazio e si muovono con te.', 'Ogni volta che una creatura ti colpisce con un attacco, tira un d6 per ogni duplicato rimasto: con un 3 o più, uno dei duplicati viene colpito al tuo posto e svanisce.', 'Non funziona contro chi ti percepisce senza vedere, per esempio con la vista cieca o la vista pura.'],
+          tip:'Non richiede concentrazione, quindi Maleficio resta attivo. Con 3 copie circa due attacchi su tre finiscono su un duplicato. Lancialo quando ti prendono di mira in mischia.'},
         {id:'hold', n:'Blocca Persone', l:2, src:'w', t:'Azione • 18 m • conc. 1 minuto', c:1,
           s:'Ammaliamento', ct:'Azione', rg:'18 m', cp:'V, S, M (un pezzetto di ferro dritto)', du:'Concentrazione, fino a 1 minuto',
           castMsg:() => `TS Saggezza CD ${DC} per il bersaglio`,
@@ -212,6 +220,7 @@ Sheet.start({
       features:[
         {id:'pact', n:'Magia del Patto', g:'Warlock 1', full:['Hai 2 slot incantesimo, e sono sempre di 2° livello: ogni incantesimo che lanci con uno slot è potenziato al 2°.', 'Recuperi tutti gli slot con un riposo breve o lungo.', `Caratteristica da incantatore: Carisma. CD ${DC}, attacco ${fmt(c.spellAtk)}. Focus: il Libro delle Ombre.`]},
         {id:'invoc', n:'Suppliche Occulte', g:'Warlock 1', full:['Ne conosci 3: Deflagrazione Agonizzante, Vigore Immondo e Patto del Tomo.', 'Ogni volta che sali di livello da warlock puoi sostituirne una. Al 5° livello ne ottieni altre due.']},
+        {id:'asi', n:'Aumento dei Punteggi', g:'Warlock 4', full:['+2 al Carisma: da 18 a 20. CD 15, +7 a colpire, Deflagrazione 1d10+5.', 'In più un trucchetto (Prestidigitazione) e un incantesimo preparato (Immagine Speculare).']},
         {id:'cunning', n:'Astuzia Magica', g:'Warlock 2', full:['Con un rito di 1 minuto recuperi slot del patto spesi fino a metà del massimo (arrotondato per eccesso): con 2 slot, ne recuperi 1.', 'Una volta per riposo lungo.']},
         {id:'tome', n:'Patto del Tomo', g:'Supplica', full:['Il tuo Libro delle Ombre: un registro nero dalla copertina sobria, che a volte sembra scritto con lo stesso inchiostro della firma sul polso.', 'Contiene 3 trucchetti presi da qualsiasi classe (Guida, Messaggio, Scheggia Mentale) e 2 rituali di 1° livello (Comprendere Linguaggi, Individuazione del Magico), sempre preparati.', 'Il libro riappare alla fine di ogni riposo breve o lungo, e ogni volta puoi scegliere trucchetti e rituali diversi: per esempio Mano Magica, Beffa Crudele, Allarme o Servitore Inosservato.', 'Puoi usarlo come focus da incantatore.']},
         {id:'agon', n:'Deflagrazione Agonizzante', g:'Supplica', full:[`Aggiungi il Carisma (${fmt(M.car)}) ai danni di Deflagrazione Occulta.`]},
@@ -222,7 +231,7 @@ Sheet.start({
         {id:'legacy', n:'Retaggio Infernale', g:'Tiefling', full:['Resistenza ai danni da fuoco.', 'Conosci Dardo di Fuoco. Dal 3° livello Rimprovero Infernale, dal 5° Oscurità: ognuno una volta per riposo lungo senza slot, oppure con gli slot.', 'Usano il Carisma.']},
         {id:'presence', n:'Presenza Ultraterrena', g:'Tiefling', full:['Conosci il trucchetto Taumaturgia, con il Carisma.']},
         {id:'lucky', n:'Fortunato', g:'Talento d\'origine', full:[`Hai ${c.pb} punti fortuna, pari al bonus di competenza. Tornano tutti con un riposo lungo.`, 'Vantaggio: quando tiri un d20 per una prova, un attacco o un tiro salvezza, spendi 1 punto per avere vantaggio.', 'Svantaggio: quando una creatura tira per colpirti, spendi 1 punto per darle svantaggio.', 'Si decide al momento del tiro, non dopo aver visto il risultato.', 'Tienili per i tiri che contano: un tiro salvezza che ti toglierebbe il turno, la concentrazione su Blocca Persone, la prova sociale decisiva.']},
-        {id:'scores', n:'Punteggi', g:'Background', full:['Tirati con 4d6 scartando il dado più basso: 17, 14, 13, 13, 11, 10 (totale 78).', 'Background: +1 a Carisma, Intelligenza e Costituzione (17→18, 13→14, 13→14). Il Carisma resta a 18.', 'L\'Intelligenza a 14 si addice all\'ex impiegato dell\'Ufficio delle Adesioni: sigilli, contratti e registri.', 'Al 4° livello: +2 al Carisma (20), oppure Incantatore da Guerra con +1 al Carisma.']},
+        {id:'scores', n:'Punteggi', g:'Background', full:['Tirati con 4d6 scartando il dado più basso: 17, 14, 13, 13, 11, 10 (totale 78).', 'Background: +1 a Carisma, Intelligenza e Costituzione (17→18, 13→14, 13→14). Il Carisma resta a 18.', '4° livello: +2 al Carisma, che arriva a 20.', 'L\'Intelligenza a 14 si addice all\'ex impiegato dell\'Ufficio delle Adesioni: sigilli, contratti e registri.', 'Al 5° livello i punti fortuna diventano 3.']},
         {id:'charl', n:'Ciarlatano (personalizzato)', g:'Background', full:['Costruito con le regole della Guida del Dungeon Master 2024: tre caratteristiche, un talento d\'origine, due abilità, uno strumento ed equipaggiamento per 50 mo.', 'Caratteristiche: Intelligenza, Costituzione, Carisma. Talento: Fortunato. Abilità: Persuasione e Percezione. Strumento: Strumenti da falsario.', 'È il Ciarlatano del manuale con Fortunato al posto di Abile: serve il sì della master.', 'Se preferisce i background del manuale, il Mercante dà Fortunato e le stesse caratteristiche (Costituzione, Intelligenza, Carisma), con Persuasione e Addestrare Animali.', 'Il background dell\'Ufficio delle Adesioni: documenti, firme e moduli non hanno segreti per lui.']}
       ],
 
@@ -267,6 +276,7 @@ Sheet.start({
       s.journals = {mark:Array.isArray(s.mark) ? s.mark : s.mark && typeof s.mark === 'object' ? Object.values(s.mark) : []};
       ['luck', 'cunning', 'rebuke', 'hexOn', 'aoa', 'hd', 'debt', 'mark'].forEach(k => delete s[k]);
     }
+    if (from < 7 && s.hp && typeof s.hp.cur === 'number') s.hp.cur = Math.min(31, s.hp.cur + 7);
     if (from < 6){
       s.journals = s.journals && typeof s.journals === 'object' ? s.journals : {};
       const list = Array.isArray(s.journals.mark) ? s.journals.mark : s.journals.mark && typeof s.journals.mark === 'object' ? Object.values(s.journals.mark) : [];

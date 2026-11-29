@@ -17,7 +17,7 @@ window.SheetTexts = {
 <h3>Al tavolo</h3>
 <ul class="muted"><li>Non si toglie mai gli occhiali scuri in pubblico, e tiene i polsini abbottonati.</li><li>Minaccia le piante ad alta voce, poi le cura con pazienza.</li><li>Aiuta di nascosto e nega tutto: "Si è riparato da solo".</li><li>Ha sempre una mela in tasca per Notturna.</li><li>Quando suonano le campane cerca con lo sguardo l'uscita.</li><li>Ogni tanto controlla il polso e annota la lettera nel suo registro.</li></ul>`,
   guide: [
-    {title: `Guida al combattimento`, wide: true, html: `<p>Kaean combatte <b>a distanza</b> e con la <b>parola</b>. Ha 24 PF e CA 14, ma con <b>Vigore Immondo</b> entra in ogni scontro con 12 PF temporanei: <b>36 PF effettivi</b>. In più ha <b>2 punti fortuna</b> al giorno per i tiri che contano. Ha solo <b>2 slot</b>, sempre di 2° livello, e li recupera con ogni <b>riposo breve</b>: usali senza paura e chiedi una pausa al gruppo quando sono finiti.</p>`},
+    {title: `Guida al combattimento`, wide: true, html: `<p>Kaean combatte <b>a distanza</b> e con la <b>parola</b>. Ha 31 PF e CA 14, ma con <b>Vigore Immondo</b> entra in ogni scontro con 12 PF temporanei: <b>43 PF effettivi</b>. In più ha <b>2 punti fortuna</b> al giorno per i tiri che contano. Ha solo <b>2 slot</b>, sempre di 2° livello, e li recupera con ogni <b>riposo breve</b>: usali senza paura e chiedi una pausa al gruppo quando sono finiti.</p>`},
     {title: `Cosa hai in ogni turno`, wide: false, html: `<dl class="kv">
   <dt>Azione</dt><dd>Deflagrazione Occulta, un incantesimo, oppure Vigore Immondo per rifarti i 12 PF temporanei</dd>
   <dt>Azione bonus</dt><dd>Maleficio (o spostarlo), Armatura di Agathys, Passo Velato, bere una pozione</dd>
@@ -29,12 +29,13 @@ window.SheetTexts = {
 <p><b>Una sola concentrazione.</b> Maleficio, Blocca Persone, Suggestione e Guida richiedono concentrazione: se ne lanci un altro, il primo finisce. Quando subisci danni fai un TS di Costituzione (+2) con CD 10 o metà dei danni: la scheda te lo ricorda.</p>
 <p><b>I PF temporanei non si sommano.</b> Vigore Immondo ne dà 12, Agathys 10, la Benedizione dell'Oscuro 7: tieni sempre il valore più alto.</p>`},
     {title: `Le tue armi`, wide: false, html: `<dl class="kv">
-  <dt>Deflagrazione Occulta</dt><dd>+6 a colpire, 36 m, 1d10+4 forza. Con Maleficio +1d6 necrotici. Il tuo attacco di ogni turno.</dd>
-  <dt>Comando</dt><dd>Due bersagli di qualsiasi tipo (TS Sag CD 14): "Fermo", "A terra", "Lascia", "Fuggi". Nessuna concentrazione.</dd>
-  <dt>Blocca Persone</dt><dd>Paralizza un umanoide (TS Sag CD 14). I colpi in mischia contro di lui sono critici automatici.</dd>
+  <dt>Deflagrazione Occulta</dt><dd>+7 a colpire, 36 m, 1d10+5 forza. Con Maleficio +1d6 necrotici. Il tuo attacco di ogni turno.</dd>
+  <dt>Comando</dt><dd>Due bersagli di qualsiasi tipo (TS Sag CD 15): "Fermo", "A terra", "Lascia", "Fuggi". Nessuna concentrazione.</dd>
+  <dt>Blocca Persone</dt><dd>Paralizza un umanoide (TS Sag CD 15). I colpi in mischia contro di lui sono critici automatici.</dd>
   <dt>Armatura di Agathys</dt><dd>Azione bonus. Per 1 ora, chi ti colpisce in mischia subisce 10 danni da freddo.</dd>
   <dt>Raggio Rovente</dt><dd>3 raggi da 2d6 fuoco, ognuno con il suo tiro per colpire. Con Maleficio attivo, +1d6 a raggio.</dd>
   <dt>Mani Brucianti</dt><dd>Cono di 4,5 m, 4d6 fuoco (TS Des). Per i gruppi vicini, ma ti espone.</dd>
+  <dt>Immagine Speculare</dt><dd>Tre copie illusorie che deviano i colpi per 1 minuto, senza concentrazione.</dd>
   <dt>Scheggia Mentale</dt><dd>1d6 psichici (TS Int) e −1d4 al prossimo tiro salvezza del bersaglio.</dd>
 </dl>`},
     {title: `Le combinazioni forti`, wide: true, html: `<h3>1. La riserva di vigore</h3>
@@ -54,20 +55,20 @@ window.SheetTexts = {
 <h3>Turno 1</h3>
 <ul><li><b>Azione bonus: Maleficio</b> sul nemico più resistente, poi <b>Deflagrazione Occulta</b> sullo stesso bersaglio.</li><li>Se i nemici ti arrivano addosso, invece: <b>Armatura di Agathys</b> come azione bonus, poi Deflagrazione.</li><li>Contro un umanoide pericoloso: <b>Blocca Persone</b>, e lascia che i compagni in mischia lo finiscano.</li></ul>
 <h3>Dal turno 2 in poi</h3>
-<ul><li><b>Azione: Deflagrazione Occulta</b> ogni turno (1d10+4, più 1d6 con Maleficio).</li><li><b>Azione bonus:</b> se il bersaglio di Maleficio è caduto, sposta la maledizione.</li><li>Il secondo slot è per il momento giusto: <b>Comando</b> su due nemici, <b>Passo Velato</b> per uscire dalla mischia, o il Rimprovero Infernale potenziato.</li></ul>
+<ul><li><b>Azione: Deflagrazione Occulta</b> ogni turno (1d10+5, più 1d6 con Maleficio).</li><li><b>Azione bonus:</b> se il bersaglio di Maleficio è caduto, sposta la maledizione.</li><li>Il secondo slot è per il momento giusto: <b>Comando</b> su due nemici, <b>Passo Velato</b> per uscire dalla mischia, o il Rimprovero Infernale potenziato.</li></ul>
 <h3>Dopo lo scontro</h3>
 <ul><li><b>Vigore Immondo</b> di nuovo.</li><li>Chiedi un <b>riposo breve</b> (1 ora): ritornano tutti gli slot, e puoi riscrivere trucchetti e rituali del Libro delle Ombre.</li><li>Se non c'è tempo: <b>Astuzia Magica</b> (1 minuto, una volta per riposo lungo) ti ridà 1 slot.</li></ul>`},
     {title: `Fuori dal combattimento`, wide: true, html: `<dl class="kv">
-  <dt>Convincere qualcuno</dt><dd>Persuasione +6 o Inganno +6, con Guida (+1d4) prima della prova e un punto fortuna se è quella decisiva. Se non basta: Suggestione.</dd>
+  <dt>Convincere qualcuno</dt><dd>Persuasione +7 o Inganno +7, con Guida (+1d4) prima della prova e un punto fortuna se è quella decisiva. Se non basta: Suggestione.</dd>
   <dt>Passare inosservato</dt><dd>Illusione Minore per distrarre, il costume del Ciarlatano per i travestimenti, Passo Velato per superare un ostacolo.</dd>
   <dt>Testi e lingue</dt><dd>Comprendere Linguaggi come rituale dal Libro delle Ombre (10 minuti in più, nessuno slot).</dd>
   <dt>Magia e sigilli</dt><dd>Individuazione del Magico come rituale: utile su contratti, registri e sigilli.</dd>
   <dt>Documenti falsi</dt><dd>Strumenti da falsario: un vecchio talento dell'Ufficio delle Adesioni.</dd>
   <dt>Occhi aperti</dt><dd>Percezione +2, passiva 12: imboscate, porte nascoste, dettagli fuori posto.</dd>
 </dl>`},
-    {title: `Errori da evitare`, wide: true, html: `<ul><li><b>Stare in prima linea:</b> la brina punisce chi ti colpisce, ma con 24 PF e CA 14 non sei un tank.</li><li><b>Sparare con un nemico adiacente:</b> la Deflagrazione ha svantaggio. Usa Passo Velato o allontanati.</li><li><b>Due slot nello stesso turno:</b> non si può. Azione bonus con slot e azione con slot vanno in turni diversi.</li><li><b>Lanciare un'altra concentrazione</b> mentre hai Maleficio o Blocca Persone attivi: perdi il primo.</li><li><b>Risparmiare gli slot:</b> tornano con il riposo breve, usali.</li><li><b>Dimenticare Vigore Immondo</b> dopo uno scontro: sono 12 PF regalati.</li><li><b>Tenersi i punti fortuna:</b> tornano a ogni riposo lungo, non servono a niente se restano lì.</li></ul>`},
+    {title: `Errori da evitare`, wide: true, html: `<ul><li><b>Stare in prima linea:</b> la brina punisce chi ti colpisce, ma con 31 PF e CA 14 non sei un tank.</li><li><b>Sparare con un nemico adiacente:</b> la Deflagrazione ha svantaggio. Usa Passo Velato o allontanati.</li><li><b>Due slot nello stesso turno:</b> non si può. Azione bonus con slot e azione con slot vanno in turni diversi.</li><li><b>Lanciare un'altra concentrazione</b> mentre hai Maleficio o Blocca Persone attivi: perdi il primo.</li><li><b>Risparmiare gli slot:</b> tornano con il riposo breve, usali.</li><li><b>Dimenticare Vigore Immondo</b> dopo uno scontro: sono 12 PF regalati.</li><li><b>Tenersi i punti fortuna:</b> tornano a ogni riposo lungo, non servono a niente se restano lì.</li></ul>`},
     {title: `Piano di crescita`, wide: true, html: `<dl class="kv">
-  <dt>4° livello</dt><dd><b>+2 al Carisma</b>: arriva a 20, con CD 15 e +7 a colpire. È la scelta più forte. In alternativa <b>Incantatore da Guerra</b> (War Caster): +1 al Carisma, vantaggio ai TS di concentrazione e Deflagrazione al posto dell'attacco di opportunità. In più: un trucchetto e un incantesimo preparato.</dd>
+  <dt>4° livello (fatto)</dt><dd>+2 al Carisma (20), Prestidigitazione e Immagine Speculare.</dd>
   <dt>5° livello</dt><dd>Slot di 3° livello, Deflagrazione con 2 raggi, Palla di Fuoco dal patrono e Oscurità dal retaggio. Due suppliche nuove: <b>Deflagrazione Respingente</b> (ogni raggio spinge il bersaglio di 3 m) e una tra Mente Occulta, Vista del Diavolo e Lezioni dei Primi (talento Robusto: +2 PF per livello). I punti fortuna diventano 3.</dd>
   <dt>7°-9° livello</dt><dd>Sostituisci Vigore Immondo: 12 PF temporanei a quel punto pesano poco.</dd>
 </dl>`},
